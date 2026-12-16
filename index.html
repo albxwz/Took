@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Арман & Жанелі – тойға шақыру</title>
+<meta name="description" content="12.12.2027, сағат 18:00. Тараз қаласы, Taraz Hall мейрамханасы.">
+<meta name="theme-color" content="#3d4530">
+
+<!-- WhatsApp, Telegram, Instagram алдын ала көрінісі.
+     САЙТ-МЕКЕНЖАЙЫ дегенді өз сілтемеңізге ауыстырыңыз (2 жерде), мысалы: https://aty.github.io/toi -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="kk_KZ">
+<meta property="og:title" content="Арман & Жанелі – тойға шақыру">
+<meta property="og:description" content="12.12.2027, сағат 18:00. Тараз қаласы, Taraz Hall мейрамханасы.">
+<meta property="og:url" content="САЙТ-МЕКЕНЖАЙЫ/">
+<meta property="og:image" content="САЙТ-МЕКЕНЖАЙЫ/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="linen-flower.webp">
+<link rel="preload" href="toi-script-kz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="forum-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="photo-couple.jpg" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- 1. Ашылу экраны -->
+<div id="intro" role="button" tabindex="0" aria-label="Шақыртуды ашу">
+  <canvas id="introPhoto"></canvas>
+  <div class="intro-text">
+    <p>Шақыртуды ашу үшін экранды жылжытыңыз</p>
+    <span class="swipe" aria-hidden="true"><i></i></span>
+  </div>
+</div>
+
+<button id="sound" type="button" aria-label="Дыбысты өшіру" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="on" d="M15 9a4.200 4.200 0 0 1 0 6M17.500 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg>
+</button>
+
+<main class="page">
+
+  <!-- 2. Басты экран -->
+  <section class="hero">
+    <div class="hero-photo"></div>
+    <div class="hero-text">
+      <h1 class="script"><span>Арман</span> <span class="amp">&</span> <span>Жанелі</span></h1>
+      <p class="hero-date">12.12.2027</p>
+    </div>
+  </section>
+
+  <!-- 3. Шақыру -->
+  <section class="invite paper lace-top">
+    <h2 class="script">Құрметті<br>қонақтар!</h2>
+    <p>Сіздерді<br>ұлымыз бен келініміз</p>
+    <p class="script couple">Арман & Жанелінің</p>
+    <p>Шаңырақ көтеру тойының құрметіне жаятын ақ дастарханымыздың құрметті қонағы болуға шақырамыз!</p>
+    <img class="gold" src="flower-gold.webp" alt="" width="620" height="994">
+  </section>
+
+  <!-- 4. Уақыты -->
+  <section class="time">
+    <div class="time-text">
+      <h2 class="script">Уақыты:</h2>
+      <p class="day">12 желтоқсан</p>
+      <div class="week" aria-hidden="true">
+        <span>10</span><span>11</span>
+        <span class="heart"><svg viewBox="0 0 64 58"><path d="M32 57C12 42 1 31 1 17.500 1 8 8.500 1 17.500 1 23.500 1 29 4.200 32 9.500 35 4.200 40.500 1 46.500 1 55.500 1 63 8 63 17.500 63 31 52 42 32 57z"/></svg><b>12</b></span>
+        <span>13</span><span>14</span>
+      </div>
+      <p>2027 жылы сағат 18:00-де.</p>
+    </div>
+  </section>
+
+  <!-- 5. Кері санақ -->
+  <section class="count velvet lace-hang">
+    <h2 class="script">Тойға дейін:</h2>
+    <div class="flowers" id="timer" role="timer">
+      <div><b id="d">0</b><span>күн</span></div>
+      <div><b id="h">0</b><span>сағат</span></div>
+      <div><b id="m">0</b><span>минут</span></div>
+      <div><b id="s">0</b><span>секунд</span></div>
+    </div>
+  </section>
+
+  <!-- 6. Мекен-жай -->
+  <section class="place">
+    <div class="plaque">
+      <h2 class="script">Мекен-жайымыз:</h2>
+      <p>Тараз қаласы, Төле&nbsp;би&nbsp;260</p>
+      <p class="hall">"Taraz Hall"</p>
+      <p>мейрамханасы</p>
+      <img src="flower-glitter.webp" alt="" width="560" height="563">
+    </div>
+    <div class="map">
+      <iframe title="Taraz Hall, 2GIS картасы" loading="lazy" src="https://widgets.2gis.com/widget?type=firmsonmap&amp;options=%7B%22pos%22%3A%7B%22lat%22%3A42.898558848469854%2C%22lon%22%3A71.35939621912257%2C%22zoom%22%3A18%7D%2C%22opt%22%3A%7B%22city%22%3A%22taraz%22%7D%2C%22org%22%3A%2270000001056623118%22%7D"></iframe>
+    </div>
+    <a class="btn" href="https://2gis.kz/taraz/firm/70000001056623118" target="_blank" rel="noopener">2GIS-те ашу</a>
+  </section>
+
+  <!-- 7. Қонақтар анкетасы -->
+  <section class="rsvp velvet">
+    <img class="pearls" src="pearls.webp" alt="" width="992" height="930">
+    <form id="form" novalidate>
+      <h2>Тойымызға қатысатыныңызды растауыңызды өтінеміз:</h2>
+
+      <fieldset>
+        <legend class="sr">Жауабыңыз</legend>
+        <label class="opt"><input type="radio" name="answer" value="yes" checked><i></i>Әрине келемін</label>
+        <label class="opt"><input type="radio" name="answer" value="no"><i></i>Келе алмаймын</label>
+      </fieldset>
+
+      <label class="field" for="name">Есіміңіз / Есімдеріңіз</label>
+      <input id="name" name="name" type="text" autocomplete="name" maxlength="120" aria-describedby="err">
+      <p id="err" role="alert"></p>
+
+      <div id="guests">
+        <span class="field" id="gl">Неше адам келесіздер</span>
+        <div class="stepper" role="group" aria-labelledby="gl">
+          <button type="button" id="minus" aria-label="Бір адамға азайту">−</button>
+          <output id="num" aria-live="polite">1</output>
+          <button type="button" id="plus" aria-label="Бір адамға көбейту">+</button>
+        </div>
+      </div>
+
+      <button class="btn send" type="submit">WhatsApp-қа жауапты жіберу</button>
+    </form>
+    <img class="anemone" src="flower-anemone.webp" alt="" width="620" height="620">
+  </section>
+</main>
+
+<audio id="audio" src="audio.m4a" preload="auto"></audio>
+<script src="script.js"></script>
+</body>
+</html>
